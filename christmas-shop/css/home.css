@@ -76,3 +76,39 @@
     background-color: var(--color-static-white);
     color: var(--color-dark);
 }
+
+/*about-section*/
+
+.about-section {
+    padding: 60px 82px;
+    background-image: url(../assets/images/bg-snow.png);
+    background-size: cover;
+    background-position: center, top;
+    background-repeat: repeat, no-repeat;
+}
+
+.about-wrapper {
+    display: flex;
+    height: 528px;
+    max-width: 1276px;
+    opacity: 1;
+    border-radius: 20px;
+    border: 1px solid #2b0b0b;
+    background-color: var(--color-static-white);
+}
+
+.about-text {
+    color: var(--color-primary);
+}
+
+.about-wrapper__text {
+    padding: 160px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    gap: 20px;
+}
+
+.about-image {
+    border-radius: 20px;
+}
