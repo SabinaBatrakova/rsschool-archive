@@ -1,0 +1,79 @@
+/* header*/
+
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 90px;
+    align-items: center;
+}
+
+.logo-wrapper {
+    display: flex;
+    width: 141px;
+    gap: 10px;
+    padding: 20px 8px;
+    align-items: center;
+    justify-content: start;
+    cursor: pointer;
+    border: 1px solid #2b0b0b;
+}
+
+.logo {
+    width: 24px;
+    height: 24px;
+}
+
+.header-nav ul {
+    display: flex;
+    padding: 23px 9px;
+    gap: 50px;
+    list-style: none;
+    border: 1px solid #2b0b0b;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: var(--color-dark);
+    cursor: pointer;
+}
+
+/*hero-section*/
+
+.hero-section {
+    background-image: url(../assets/images/bg-ball.png), url(../assets/images/bg-snow.png);
+    background-size: cover, cover;
+    background-position: center, center;
+    background-repeat: repeat, no-repeat;
+    border-radius: 20px 20px 0 0;
+    margin-top: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    border: 2px solid #b09a9a;
+}
+
+.hero-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    max-width: 450px;
+    color: var(--color-static-white);
+    border: 1px solid #2b0b0b;
+}
+
+.btn-hero {
+    padding: 20px 32px;
+    background-color: var(--color-dark);
+    color: var(--color-static-white);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.btn-hero:hover {
+    background-color: var(--color-static-white);
+    color: var(--color-dark);
+}

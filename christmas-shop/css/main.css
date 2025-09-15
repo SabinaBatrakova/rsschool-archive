@@ -1,0 +1,60 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: serif;
+    scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+.main {}
+
+.container {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    border: 2px solid #1a0909;
+
+
+}
+
+.border-radius {
+    border-radius: 20px 20px 0 0;
+}
+
+.bg-primary {
+    background-color: var(--color-primary);
+}
+
+.header,
+.footer {}
+
+
+@media (max-width: 1399px) {
+    .container {
+        width: calc(100% - 40px);
+        margin: 0 auto;
+    }
+}

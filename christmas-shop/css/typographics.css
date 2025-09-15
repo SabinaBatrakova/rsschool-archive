@@ -1,0 +1,120 @@
+:root {
+    --fs-h1: 32px;
+    --fs-h2: 24px;
+    --fs-h3: 16px;
+    --fs-h4: 12px;
+    --fs-p: 16px;
+    --fs-slider: 80px;
+    --fs-action-lg: 24px;
+    --fs-action-sm: 12px;
+    --fs-caption: 24px;
+
+    --ff-montserrat: "Montserrat", sans-serif;
+    --ff-allura: "Allura", cursive;
+
+    --fw-regular: 400;
+    --fw-semibold: 600;
+
+    --lh-light: 130%;
+    --lh-normal: 148%;
+    --lh-bold: 152%;
+    --lh-h1: 150%;
+
+    --ls-h1: 0.18em;
+    --ls-h2: 0.16em;
+    --ls-h3: 0.08em;
+    --ls-h4: 0.04em;
+}
+
+:root {
+    --color-primary: #FF4646;
+    --color-primary10: #FF46461A;
+    --color-dark: #181C29;
+
+    --color-static-white: #FFFFFF;
+    --color-static-white-40: #FFFFFF66;
+    --color-static-white-20: #FFFFFF33;
+
+    --color-tag-purple: #4361FF;
+    --color-tag-pink: #FF43F7;
+    --color-tag-green: #06A44F;
+
+    --color-bg: #ECF3F8;
+    --color-overlay: #181C29CC;
+}
+
+h1 {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-h1);
+    letter-spacing: var(--ls-h1);
+    text-transform: uppercase;
+}
+
+h2 {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-bold);
+    letter-spacing: var(--ls-h2);
+    text-transform: uppercase;
+}
+
+h3 {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-bold);
+    letter-spacing: var(--ls-h3);
+    text-transform: uppercase;
+}
+
+h4 {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-light);
+    letter-spacing: var(--ls-h4);
+    text-transform: uppercase;
+}
+
+p {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-p);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-normal);
+}
+
+.action-large {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-action-lg);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-bold);
+    letter-spacing: var(--ls-h2);
+    text-transform: uppercase;
+}
+
+.action-small {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-action-sm);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-light);
+    letter-spacing: var(--ls-h4);
+    text-transform: uppercase;
+}
+
+.slider-text {
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-slider);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+}
+
+.caption {
+    font-family: var(--ff-allura);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-regular);
+    line-height: 100%;
+    letter-spacing: var(--ls-h4);
+}
