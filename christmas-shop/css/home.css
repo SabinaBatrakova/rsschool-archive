@@ -112,3 +112,69 @@
 .about-image {
     border-radius: 20px;
 }
+
+/*slider-section*/
+
+.slider-section {
+    padding: 60px 82px;
+    background-image: url(../assets/images/bg-snow.png);
+    background-size: cover;
+    background-position: center, top;
+    background-repeat: repeat, no-repeat;
+}
+
+.slider-wrapper-text {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.slider-title {
+    color: var(--color-static-white);
+    margin-bottom: 10px;
+}
+
+.slider {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.slider-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-slider__wrapper {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: end;
+    align-items: center;
+}
+
+.btn-slider__left,
+.btn-slider__right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    border: 1px solid #ffff;
+    background-color: transparent;
+    width: 56px;
+    height: 56px;
+    cursor: pointer;
+}
+
+.btn-slider__left {
+    transform: rotate(180deg);
+    opacity: 50%;
+}
+
+.btn-slider__right {}
+
+.slider-card__image {
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+}

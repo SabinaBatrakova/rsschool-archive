@@ -36,8 +36,6 @@ a {
     width: 100%;
     margin: 0 auto;
     border: 2px solid #1a0909;
-
-
 }
 
 .border-radius {
@@ -46,6 +44,10 @@ a {
 
 .bg-primary {
     background-color: var(--color-primary);
+}
+
+.color-text-white {
+    color: var(--color-static-white);
 }
 
 .header,
