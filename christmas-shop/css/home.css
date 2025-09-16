@@ -49,7 +49,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: 516px;
     border: 2px solid #b09a9a;
 }
 
@@ -218,4 +218,60 @@
     flex-direction: column;
     gap: 5px;
     padding: 24px 20px 20px 20px;
+}
+
+/*CTA-section*/
+
+.CTA-section {
+    /*padding: 60px 82px;*/
+    background-image: url(../assets/images/bg-snow.png), url(../assets/images/bg-forest.png);
+    background-size: cover;
+    background-position: center, top;
+    background-repeat: repeat, no-repeat;
+
+    display: flex;
+    justify-content: center;
+    min-height: 668px;
+    border: 2px solid #b09a9a;
+}
+
+.CTA-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    max-width: 450px;
+    color: var(--color-static-white);
+    margin-top: 173px;
+}
+
+.timer-block {
+    display: flex;
+    justify-content: space-between;
+    width: 344px;
+    height: 72px;
+    opacity: 1;
+    padding: 8px 12px 12px 12px;
+    border-radius: 20px;
+    background-color: var(--color-static-white-40);
+}
+
+.timer-wrapper {
+    width: 80px;
+    height: 52px;
+    position: relative;
+}
+
+.timer-wrapper:not(:last-child):after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 21px;
+    top: 28%;
+    left: 95%;
+    background: #fff;
+    transform: rotate(180deg);
+
 }
