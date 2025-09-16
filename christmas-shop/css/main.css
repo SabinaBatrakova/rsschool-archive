@@ -50,8 +50,18 @@ a {
     color: var(--color-static-white);
 }
 
-.header,
-.footer {}
+.color-text-work {
+    color: var(--color-tag-purple);
+}
+
+.color-text-helth {
+    color: var(--color-tag-green);
+}
+
+.color-text-harmony {
+    color: var(--color-tag-pink);
+}
+
 
 
 @media (max-width: 1399px) {

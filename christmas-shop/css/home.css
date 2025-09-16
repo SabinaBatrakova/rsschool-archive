@@ -79,7 +79,9 @@
 
 /*about-section*/
 
-.about-section {
+.about-section,
+.slider-section,
+.gifts-section {
     padding: 60px 82px;
     background-image: url(../assets/images/bg-snow.png);
     background-size: cover;
@@ -115,13 +117,13 @@
 
 /*slider-section*/
 
-.slider-section {
+/*.slider-section, .gifts-section {
     padding: 60px 82px;
     background-image: url(../assets/images/bg-snow.png);
     background-size: cover;
     background-position: center, top;
     background-repeat: repeat, no-repeat;
-}
+}*/
 
 .slider-wrapper-text {
     text-align: center;
@@ -176,5 +178,44 @@
 .slider-card__image {
     width: 200px;
     height: 200px;
+    border-radius: 18px;
+}
+
+
+/*gifts-section*/
+.gifts-wrapper-text {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.gifts-block {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.gift-card {
+    display: flex;
+    max-width: 310px;
+    flex-direction: column;
+    align-items: left;
+    border: 1px solid #ffff;
+    flex: 1;
     border-radius: 20px;
+    background-color: #fff;
+}
+
+.gift-card__image {
+    border-radius: 20px;
+    background-color: var(--color-bg);
+}
+
+.gift-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 24px 20px 20px 20px;
 }
