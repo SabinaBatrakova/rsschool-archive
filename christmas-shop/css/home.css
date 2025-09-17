@@ -273,5 +273,52 @@
     left: 95%;
     background: #fff;
     transform: rotate(180deg);
+}
 
+/*footer*/
+.footer {
+    padding: 49px 83px;
+}
+
+.contact-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 60px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-bg);
+    width: 417px;
+    height: 204px;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.contact-image {
+    width: 80px;
+    height: 80px;
+}
+
+.contact-text__wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-icons_container {
+    display: flex;
+    gap: 10px;
+}
+
+
+.contact-text {
+    text-transform: none;
+    font-weight: var(--fw-regular);
 }
