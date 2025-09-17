@@ -37,6 +37,14 @@
     cursor: pointer;
 }
 
+ul li a:hover {
+    color: var(--color-primary);
+    background-color: var(--color-primary10);
+    border-radius: 20px;
+    padding: 12px 20px;
+}
+
+
 /*hero-section*/
 
 .hero-section {
@@ -117,13 +125,6 @@
 
 /*slider-section*/
 
-/*.slider-section, .gifts-section {
-    padding: 60px 82px;
-    background-image: url(../assets/images/bg-snow.png);
-    background-size: cover;
-    background-position: center, top;
-    background-repeat: repeat, no-repeat;
-}*/
 
 .slider-wrapper-text {
     text-align: center;
@@ -173,7 +174,11 @@
     opacity: 50%;
 }
 
-.btn-slider__right {}
+.btn-slider__left,
+.btn-slider__right:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    color: var(--color-primary);
+}
 
 .slider-card__image {
     width: 200px;
@@ -316,7 +321,6 @@
     display: flex;
     gap: 10px;
 }
-
 
 .contact-text {
     text-transform: none;
