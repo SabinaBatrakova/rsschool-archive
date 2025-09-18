@@ -44,7 +44,6 @@ ul li a:hover {
     padding: 12px 20px;
 }
 
-
 /*hero-section*/
 
 .hero-section {
@@ -89,7 +88,7 @@ ul li a:hover {
 
 .about-section,
 .slider-section,
-.gifts-section {
+.best-gifts-section {
     padding: 60px 82px;
     background-image: url(../assets/images/bg-snow.png);
     background-size: cover;

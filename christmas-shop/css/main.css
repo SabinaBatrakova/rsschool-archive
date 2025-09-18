@@ -25,8 +25,10 @@ ul {
     list-style: none;
 }
 
-a {
+a,
+li {
     text-decoration: none;
+    color: var(--color-static-white);
 }
 
 .main {}

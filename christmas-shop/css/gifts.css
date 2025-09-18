@@ -1,0 +1,62 @@
+.gifts-section {
+    background-image: url(../assets/images/gifts-bg-garland.png);
+    background-size: auto;
+    /*background-position: center;*/
+    background-repeat: no-repeat;
+    border-radius: 20px 20px 0px 00px;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding: 60px 82px;
+    align-items: center;
+    min-height: 200px;
+    border: 2px solid #b09a9a;
+}
+
+
+.gifts-title {
+    max-width: 426px;
+    color: var(--color-static-white);
+    text-align: center;
+    border: 2px solid #b09a9a;
+    margin-bottom: 20px;
+}
+
+.gifts-links {
+    display: flex;
+    gap: 20px;
+    border: 2px solid #b09a9a;
+    margin-bottom: 18px;
+}
+
+.gifts-links a {
+    padding: 12px 20px;
+    text-decoration: none;
+    font-family: var(--ff-montserrat);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-light);
+    letter-spacing: var(--ls-h4);
+    text-transform: uppercase;
+    color: var(--color-static-white);
+    transition: 0.3s;
+}
+
+.gifts-links a:hover {}
+
+.gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    column-gap: 12px;
+}
+
+.grid-text {
+    padding: 30px 20px 44px 20px;
+}
+
+.footer-gifts {
+    padding: 21px 83px;
+    border-radius: 0px 0px 20px 20px;
+}
