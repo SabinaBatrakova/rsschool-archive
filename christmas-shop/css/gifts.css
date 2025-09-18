@@ -1,9 +1,18 @@
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--color-dark);
+    cursor: pointer;
+}
+
 .gifts-section {
     background-image: url(../assets/images/gifts-bg-garland.png);
     background-size: auto;
     /*background-position: center;*/
     background-repeat: no-repeat;
-    border-radius: 20px 20px 0px 00px;
+    border-radius: 20px 20px 0 0;
 
     display: flex;
     justify-content: center;
@@ -50,6 +59,10 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     column-gap: 12px;
+}
+
+.gift-card {
+    cursor: pointer;
 }
 
 .grid-text {

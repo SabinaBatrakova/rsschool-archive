@@ -64,6 +64,10 @@ li {
     color: var(--color-tag-pink);
 }
 
+.color-text-dark {
+    color: var(--color-dark);
+}
+
 
 
 @media (max-width: 1399px) {

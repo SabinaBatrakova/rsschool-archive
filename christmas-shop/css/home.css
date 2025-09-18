@@ -210,6 +210,7 @@ ul li a:hover {
     flex: 1;
     border-radius: 20px;
     background-color: #fff;
+    cursor: pointer;
 }
 
 .gift-card__image {
@@ -292,6 +293,7 @@ ul li a:hover {
 }
 
 .contact-card {
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -301,6 +303,7 @@ ul li a:hover {
     gap: 12px;
     padding: 20px;
     border-radius: 20px;
+    color: var(--color-dark);
 }
 
 .contact-image {
