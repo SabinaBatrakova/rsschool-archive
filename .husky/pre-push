@@ -1,0 +1,4 @@
+#!/bin/sh
+
+npx validate-branch-name
+npm --prefix rss-puzzle run lint

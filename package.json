@@ -1,0 +1,24 @@
+{
+  "name": "sabinabatrakova-jsfe2025q3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rolling-scopes-school/sabinabatrakova-JSFE2025Q3.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rolling-scopes-school/sabinabatrakova-JSFE2025Q3/issues"
+  },
+  "homepage": "https://github.com/rolling-scopes-school/sabinabatrakova-JSFE2025Q3#readme",
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}
