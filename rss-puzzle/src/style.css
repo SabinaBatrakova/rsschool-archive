@@ -1,0 +1,28 @@
+.container-login {
+  max-width: 850px;
+  margin: 0 auto;
+  border: 2px solid #274627;
+}
+
+.form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border: 2px solid #15a915;
+}
+
+.login-input {
+  font-size: 16px;
+  padding: 15px;
+}
+
+.login-error-input {
+  color: orangered;
+  font-style: 14px;
+}
+
+.login-button {
+  padding: 10px;
+  font-style: 16px;
+  cursor: pointer;
+}

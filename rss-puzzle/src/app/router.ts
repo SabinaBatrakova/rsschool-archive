@@ -1,22 +1,22 @@
-function render(root: HTMLElement, text: string): void {
-  root.textContent = text;
-}
+import { loginPage } from '../pages/login';
+import { startPage } from '../pages/start';
+import { gamePage } from '../pages/game';
+import { statisticsPage } from '../pages/statistic';
+import { notFoundPage } from '../pages/notFoundPage';
 
-export function router(root: HTMLElement): void {
-  switch (window.location.pathname) {
-    case '/login':
-      render(root, 'Login page');
-      break;
-    case '/start':
-      render(root, 'Start page');
-      break;
-    case '/game':
-      render(root, 'Game page');
-      break;
-    case '/statistic':
-      render(root, 'Statistic page');
-      break;
-    default:
-      render(root, '404 Page not found');
-  }
+type RouteHandler = () => HTMLElement;
+
+const routes: Record<string, RouteHandler> = {
+  '/login': loginPage,
+  '/start': startPage,
+  '/game': gamePage,
+  '/statistics': statisticsPage,
+  '/notFoundPage': notFoundPage,
+};
+
+export function renderView(root: HTMLElement, path: string): void {
+  const view = routes[path] ?? notFoundPage;
+
+  root.innerHTML = '';
+  root.append(view());
 }

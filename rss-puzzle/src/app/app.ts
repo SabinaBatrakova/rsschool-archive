@@ -1,4 +1,4 @@
-import { router } from './router';
+import { renderView } from './router';
 
 export function startApp(): void {
   const root = document.getElementById('app');
@@ -7,5 +7,8 @@ export function startApp(): void {
     throw new Error('Element #app not found');
   }
 
-  router(root);
+  renderView(root, window.location.pathname);
+  window.addEventListener('popstate', () => {
+    renderView(root, window.location.pathname);
+  });
 }
