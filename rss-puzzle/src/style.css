@@ -1,28 +1,40 @@
+html {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
 .container-login {
-  max-width: 850px;
+  max-width: 400px;
   margin: 0 auto;
-  border: 2px solid #274627;
 }
 
 .form-login {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  border: 2px solid #15a915;
 }
 
 .login-input {
   font-size: 16px;
   padding: 15px;
+  border-radius: 10px;
 }
 
 .login-error-input {
   color: orangered;
-  font-style: 14px;
+  font-size: 14px;
 }
 
 .login-button {
   padding: 10px;
   font-style: 16px;
   cursor: pointer;
+  border-radius: 10px;
+}
+
+.error {
+  color: rgb(88, 5, 5);
+  font-size: 14px;
+  transition: opacity 0.3s;
+  opacity: 1;
+  margin: 5px 0 0 0;
 }

@@ -16,7 +16,6 @@ export function loginPage(): HTMLElement {
   firstNameInput.type = 'text';
   firstNameInput.name = 'firstName';
   firstNameInput.required = true;
-  firstNameInput.pattern = '[A-Za-z]+';
 
   const lastNameLabel = document.createElement('label');
   lastNameLabel.textContent = 'Last Name';
@@ -26,7 +25,6 @@ export function loginPage(): HTMLElement {
   lastNameInput.type = 'text';
   lastNameInput.name = 'lastName';
   lastNameInput.required = true;
-  lastNameInput.pattern = '[A-Za-z]+';
 
   const firstNameError = document.createElement('p');
   firstNameError.className = 'error';
@@ -46,7 +44,7 @@ export function loginPage(): HTMLElement {
     lastNameLabel,
     lastNameInput,
     lastNameError,
-    submitButton
+    submitButton,
   );
   container.append(title, form);
 
@@ -73,39 +71,40 @@ export function loginPage(): HTMLElement {
     const firstName = firstNameInput.value.trim();
     const lastName = lastNameInput.value.trim();
 
-    let isError = false;
+    const firstNameErrors: string[] = [];
+    const lastNameErrors: string[] = [];
 
     if (!isMinLengthValue(firstName, 3)) {
-      firstNameError.textContent = 'Please, name should be contain 3 symbols';
-      isError = true;
+      firstNameErrors.push('Please, your first name must contain at least 3 characters');
     }
 
     if (!isValidName(firstName)) {
-      firstNameError.textContent = 'Please, your name should contain only A-z and -';
-      isError = true;
+      firstNameErrors.push('Please, your name may contain only letters and hyphens');
     }
 
     if (!isFirstLetterUpperCase(firstName)) {
-      firstNameError.textContent = 'Please, first letter must be uppercase';
-      isError = true;
+      firstNameErrors.push('Please, the first letter must be uppercase');
     }
 
     if (!isMinLengthValue(lastName, 4)) {
-      lastNameError.textContent = 'Please, last name should be contain 4 symbols';
-      isError = true;
+      lastNameErrors.push('Please, your last name must contain at least 4 characters');
     }
 
     if (!isValidName(lastName)) {
-      lastNameError.textContent = 'Please, your name should contain only A-z and -';
-      isError = true;
+      lastNameErrors.push('Please, your name may contain only letters and hyphens');
     }
 
     if (!isFirstLetterUpperCase(lastName)) {
-      lastNameError.textContent = 'First letter should be uppercase';
-      isError = true;
+      lastNameErrors.push('Please, the first letter must be uppercase');
     }
 
-    if (isError) return;
+    firstNameError.innerHTML = firstNameErrors.join('<br>');
+    lastNameError.innerHTML = lastNameErrors.join('<br>');
+
+    if (firstNameErrors.length || lastNameErrors.length) return;
+
+    const user = { firstName, lastName };
+    localStorage.setItem('user', JSON.stringify(user));
 
     console.log('Sucsess:', firstName, lastName);
   });
