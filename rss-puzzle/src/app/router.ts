@@ -4,7 +4,7 @@ import { gamePage } from '../pages/game';
 import { statisticsPage } from '../pages/statistic';
 import { notFoundPage } from '../pages/notFoundPage';
 
-type RouteHandler = () => HTMLElement;
+type RouteHandler = (root: HTMLElement, navigate: (path: string) => void) => HTMLElement;
 
 const routes: Record<string, RouteHandler> = {
   '/login': loginPage,
@@ -15,8 +15,22 @@ const routes: Record<string, RouteHandler> = {
 };
 
 export function renderView(root: HTMLElement, path: string): void {
-  const view = routes[path] ?? notFoundPage;
+  const isLoggedIn = Boolean(localStorage.getItem('user'));
 
-  root.innerHTML = '';
-  root.append(view());
+  const navigate = (nextPath: string) => {
+    renderView(root, nextPath);
+  };
+
+  if (!isLoggedIn && path !== '/login') {
+    root.replaceChildren(loginPage(root, navigate));
+    return;
+  }
+
+  if (isLoggedIn && path === '/login') {
+    root.replaceChildren(startPage(root, navigate));
+    return;
+  }
+
+  const view = routes[path] ?? notFoundPage;
+  root.replaceChildren(view(root, navigate));
 }

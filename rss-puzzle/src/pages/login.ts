@@ -1,4 +1,4 @@
-export function loginPage(): HTMLElement {
+export function loginPage(root: HTMLElement, navigate: (path: string) => void): HTMLElement {
   const container = document.createElement('div');
   container.className = 'container-login';
 
@@ -105,6 +105,7 @@ export function loginPage(): HTMLElement {
 
     const user = { firstName, lastName };
     localStorage.setItem('user', JSON.stringify(user));
+    navigate('/start');
 
     console.log('Sucsess:', firstName, lastName);
   });

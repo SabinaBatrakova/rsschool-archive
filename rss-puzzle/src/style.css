@@ -38,3 +38,34 @@ html {
   opacity: 1;
   margin: 5px 0 0 0;
 }
+
+/* start page*/
+
+.container-start {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.start-button {
+  font-size: 14px;
+  padding: 8px 25px;
+  border-radius: 5px;
+  background-color: rgb(53, 141, 228);
+  border: none;
+}
+
+.start-button:hover {
+  background-color: rgb(145, 159, 235);
+}
+
+.logout-button {
+  font-size: 14px;
+  padding: 7px 25px;
+  border-radius: 5px;
+  background-color: rgb(68, 183, 222);
+  border: none;
+}
+
+.logout-button:hover {
+  background-color: rgb(144, 197, 208);
+}
