@@ -1,3 +1,5 @@
+import { fetchPuzzleSentence } from '../fetch/fetch.words';
+
 export function gamePage(root: HTMLElement, navigate: (path: string) => void): HTMLElement {
   const container = document.createElement('div');
   container.className = 'container-game';
@@ -47,23 +49,24 @@ export function gamePage(root: HTMLElement, navigate: (path: string) => void): H
 
   resultSection.append(resultTitle, selectedWords);
 
-  const sentence = 'Is your birthday in August?';
-  const words = sentence.split(' ');
-  const randomWords = [...words].sort(() => Math.random() - 0.5);
+  fetchPuzzleSentence().then((sentence) => {
+    const words = sentence.split(' ');
+    const randomWords = [...words].sort(() => Math.random() - 0.5);
 
-  randomWords.forEach((word) => {
-    const card = document.createElement('button');
-    card.className = 'card-button';
-    card.textContent = word;
+    randomWords.forEach((word) => {
+      const card = document.createElement('button');
+      card.className = 'card-button';
+      card.textContent = word;
 
-    card.addEventListener('click', () => {
-      if (card.parentElement === puzzleWords) {
-        selectedWords.appendChild(card);
-      } else {
-        puzzleWords.appendChild(card);
-      }
+      card.addEventListener('click', () => {
+        if (card.parentElement === puzzleWords) {
+          selectedWords.appendChild(card);
+        } else {
+          puzzleWords.appendChild(card);
+        }
+      });
+      puzzleWords.append(card);
     });
-    puzzleWords.append(card);
   });
 
   main.append(puzzleSection, resultSection);
