@@ -1,3 +1,5 @@
+import { getState, setState } from '../app/store';
+
 export function renderLogin(container: HTMLElement): void {
   container.innerHTML = '';
   container.className = 'container-login';
@@ -16,5 +18,17 @@ export function renderLogin(container: HTMLElement): void {
 
   const btn = document.createElement('button');
   btn.textContent = 'Login';
+
+  btn.addEventListener('click', () => {
+    const username = nameInput.value.trim();
+    if (!username) return;
+
+    const prevState = getState();
+    setState({
+      ...prevState,
+      auth: { isAuthed: true, username },
+    });
+  });
+
   container.append(btn);
 }

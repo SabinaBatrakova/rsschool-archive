@@ -1,6 +1,6 @@
 export type AuthUser = {
   isAuthed: boolean;
-  username?: string | null;
+  username?: string;
 };
 // состояние приложения
 export type AppState = {
@@ -23,6 +23,7 @@ export function getState(): AppState {
 }
 
 export function setState(newState: AppState): void {
+  console.log('setState:', newState);
   state = newState;
   for (const callback of callbacks) callback(state);
 }
