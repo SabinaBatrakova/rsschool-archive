@@ -10,24 +10,46 @@ export function renderLogin(container: HTMLElement): void {
 
   const nameInput = document.createElement('input');
   nameInput.placeholder = 'Username';
+  const nameError = document.createElement('p');
 
   const passInput = document.createElement('input');
   passInput.placeholder = 'Password';
   passInput.type = 'password';
+  const passwordError = document.createElement('p');
 
   const btn = document.createElement('button');
   btn.textContent = 'Login';
   btn.type = 'submit';
 
   const form = document.createElement('form');
-  form.append(nameInput, passInput, btn);
+  form.append(nameInput, nameError, passInput, passwordError, btn);
   container.append(form);
 
-  function doLogin(): void {
+  function validateInputs(): boolean {
     const username = nameInput.value.trim();
-    if (!username) return;
+    const password = passInput.value;
+
+    const usernameMsg = validateUsername(username);
+    const passwordMsg = validatePassword(password);
+
+    nameError.textContent = usernameMsg ?? '';
+    passwordError.textContent = passwordMsg ?? '';
+
+    const isValid = !usernameMsg && !passwordMsg;
+    btn.disabled = !isValid;
+    return isValid;
+  }
+
+  nameInput.addEventListener('input', validateInputs);
+  passInput.addEventListener('input', validateInputs);
+
+  function doLogin(): void {
+    if (!validateInputs()) return;
+
+    const username = nameInput.value.trim();
 
     const prevState = getState();
+
     setState({
       ...prevState,
       auth: { isAuthed: true, username },
@@ -38,4 +60,19 @@ export function renderLogin(container: HTMLElement): void {
     e.preventDefault();
     doLogin();
   });
+  validateInputs();
+}
+
+function validateUsername(value: string): string | undefined {
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(value)) {
+    return 'Username: 3-16 symbols letters/numbers 0-9/ _';
+  }
+  return undefined;
+}
+
+function validatePassword(value: string): string | undefined {
+  if (!/^(?=.*[A-Za-z])(?=.*\d).{4,}$/.test(value)) {
+    return 'Password: min 4, one letter, one number';
+  }
+  return undefined;
 }
