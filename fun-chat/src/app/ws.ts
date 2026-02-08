@@ -113,6 +113,11 @@ export function sendWS<TPayload>(type: string, payload: TPayload): string {
   return message.id;
 }
 
+export function disconnectWS(): void {
+  ws?.close();
+  ws = undefined;
+}
+
 /*
 type WsMessage = {
   type: string;
