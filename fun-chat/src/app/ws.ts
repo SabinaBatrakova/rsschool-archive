@@ -19,6 +19,17 @@ type UserLoginMsg = {
   };
 };
 
+type UserLogoutMsg = {
+  id: string;
+  type: 'USER_LOGOUT';
+  payload: {
+    user: {
+      login: string;
+      isLogined: boolean;
+    };
+  };
+};
+
 type ErrorMsg = {
   id: string | null;
   type: 'ERROR';
@@ -27,7 +38,7 @@ type ErrorMsg = {
   };
 };
 
-type ComingMsg = UserLoginMsg | ErrorMsg;
+type ComingMsg = UserLoginMsg | UserLogoutMsg | ErrorMsg;
 
 export function connectWS(): WebSocket {
   if (ws && ws.readyState !== WebSocket.CLOSED) {
@@ -53,29 +64,43 @@ export function connectWS(): WebSocket {
     const msg = JSON.parse(event.data) as ComingMsg;
 
     if (msg.type === 'USER_LOGIN') {
-      const login = msg.payload.user.login as string;
-      const isLogined = msg.payload.user.isLogined as boolean;
+      const { login, isLogined } = msg.payload.user;
 
       if (isLogined) {
+        const prev = getState();
+
         setState({
           auth: {
+            ...prev.auth,
             isAuthed: true,
             username: login,
+            loginError: '',
+          },
+        });
+      }
+    }
+    if (msg.type === 'USER_LOGOUT') {
+      const { isLogined } = msg.payload.user;
+
+      if (!isLogined) {
+        setState({
+          auth: {
+            isAuthed: false,
+            username: undefined,
+            password: undefined,
+            loginError: '',
           },
         });
       }
     }
 
     if (msg.type === 'ERROR') {
-      const errorText = msg.payload.error as string;
-
       const prev = getState();
       setState({
         auth: {
           ...prev.auth,
           isAuthed: false,
-          loginError: errorText,
-          loginPending: false,
+          loginError: msg.payload.error,
         },
       });
     }
@@ -117,28 +142,3 @@ export function disconnectWS(): void {
   ws?.close();
   ws = undefined;
 }
-
-/*
-type WsMessage = {
-  type: string;
-  payload?: unknown;
-};
-
-export function sendWS(message: WsMessage): void {
-  if (!ws) return;
-
-  const data = JSON.stringify(message);
-
-  if (ws.readyState === WebSocket.OPEN) {
-    ws.send(data);
-    return;
-  }
-
-  ws.addEventListener(
-    'open',
-    () => {
-      ws?.send(data);
-    },
-    { once: true },
-  );
-}*/

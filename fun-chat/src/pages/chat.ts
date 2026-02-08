@@ -1,5 +1,5 @@
-import { setState } from '../app/store';
-import { disconnectWS } from '../app/ws';
+import { getState } from '../app/store';
+import { sendWS } from '../app/ws';
 
 export function renderChat(container: HTMLElement, username?: string): void {
   container.innerHTML = '';
@@ -12,12 +12,13 @@ export function renderChat(container: HTMLElement, username?: string): void {
   logoutButton.textContent = 'Logout';
 
   logoutButton.addEventListener('click', () => {
-    disconnectWS();
+    /*disconnectWS();*/
+    const { username: login, password } = getState().auth;
 
-    setState({
-      auth: {
-        isAuthed: false,
-      },
+    if (!login || !password) return;
+
+    sendWS('USER_LOGOUT', {
+      user: { login, password },
     });
   });
   container.append(logoutButton);

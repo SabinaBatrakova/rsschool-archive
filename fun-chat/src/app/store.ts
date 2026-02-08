@@ -1,6 +1,7 @@
 export type AuthUser = {
   isAuthed: boolean;
   username?: string;
+  password?: string;
   loginPending?: boolean;
   loginError?: string;
 };
@@ -13,6 +14,9 @@ let state: AppState = {
   auth: {
     isAuthed: false,
     username: undefined,
+    password: undefined,
+    loginError: undefined,
+    loginPending: false,
   },
 };
 //при изменении state
@@ -24,9 +28,16 @@ export function getState(): AppState {
   return state;
 }
 
-export function setState(newState: AppState): void {
-  console.log('setState:', newState);
-  state = newState;
+export function setState(partial: Partial<AppState>): void {
+  console.log('setState:', partial);
+  state = {
+    ...state,
+    ...partial,
+    auth: {
+      ...state.auth,
+      ...partial.auth,
+    },
+  };
   for (const callback of callbacks) callback(state);
 }
 
