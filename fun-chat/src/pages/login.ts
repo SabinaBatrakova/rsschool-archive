@@ -1,4 +1,4 @@
-import { getState, setState } from '../app/store';
+import { connectWS, sendWS } from '../app/ws';
 
 export function renderLogin(container: HTMLElement): void {
   container.innerHTML = '';
@@ -46,13 +46,16 @@ export function renderLogin(container: HTMLElement): void {
   function doLogin(): void {
     if (!validateInputs()) return;
 
-    const username = nameInput.value.trim();
+    const login = nameInput.value.trim();
+    const password = passInput.value;
 
-    const prevState = getState();
+    connectWS();
 
-    setState({
-      ...prevState,
-      auth: { isAuthed: true, username },
+    sendWS('USER_LOGIN', {
+      user: {
+        login,
+        password,
+      },
     });
   }
 

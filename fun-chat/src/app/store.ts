@@ -1,6 +1,8 @@
 export type AuthUser = {
   isAuthed: boolean;
   username?: string;
+  loginPending?: boolean;
+  loginError?: string;
 };
 // состояние приложения
 export type AppState = {

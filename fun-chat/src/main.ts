@@ -1,6 +1,7 @@
 import { getState, subscribe } from './app/store';
 import { renderChat } from './pages/chat';
 import { renderLogin } from './pages/login';
+import { connectWS } from './app/ws';
 
 function createApp(): HTMLDivElement {
   const app = document.createElement('div');
@@ -23,6 +24,7 @@ function bootstrap(): void {
   const app = createApp();
   render(app);
   subscribe(() => render(app));
+  connectWS();
 }
 
 bootstrap();
