@@ -1,3 +1,4 @@
+import './style.css';
 import { getState, subscribe } from './app/store';
 import { renderChat } from './pages/chat';
 import { renderLogin } from './pages/login';
