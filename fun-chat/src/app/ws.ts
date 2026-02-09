@@ -1,4 +1,4 @@
-import { getState, setState } from './store';
+import { getState, setState, type MessageChat } from './store';
 
 let ws: WebSocket | undefined;
 
@@ -38,7 +38,23 @@ type ErrorMsg = {
   };
 };
 
-type ComingMsg = UserLoginMsg | UserLogoutMsg | ErrorMsg;
+type MsgFromUserMsg = {
+  id: string;
+  type: 'MSG_FROM_USER';
+  payload: {
+    messages: MessageChat[];
+  };
+};
+
+type MsgSendMsg = {
+  id: string | null;
+  type: 'MSG_SEND';
+  payload: {
+    message: MessageChat;
+  };
+};
+
+type ComingMsg = UserLoginMsg | UserLogoutMsg | ErrorMsg | MsgFromUserMsg | MsgSendMsg;
 
 export function connectWS(): WebSocket {
   if (ws && ws.readyState !== WebSocket.CLOSED) {
@@ -78,7 +94,9 @@ export function connectWS(): WebSocket {
           },
         });
       }
+      return;
     }
+
     if (msg.type === 'USER_LOGOUT') {
       const { isLogined } = msg.payload.user;
 
@@ -92,6 +110,7 @@ export function connectWS(): WebSocket {
           },
         });
       }
+      return;
     }
 
     if (msg.type === 'ERROR') {
@@ -99,13 +118,50 @@ export function connectWS(): WebSocket {
       setState({
         auth: {
           ...prev.auth,
-          isAuthed: false,
+          isAuthed: prev.auth.isAuthed,
           loginError: msg.payload.error,
+        },
+      });
+      return;
+    }
+
+    if (msg.type === 'MSG_FROM_USER') {
+      const prev = getState();
+      const selectedUser = prev.chat.selectedUser;
+      if (!selectedUser) return;
+
+      setState({
+        chat: {
+          ...prev.chat,
+          messageByUser: {
+            ...prev.chat.messageByUser,
+            [selectedUser]: msg.payload.messages,
+          },
+        },
+      });
+      return;
+    }
+
+    if (msg.type === 'MSG_SEND') {
+      const message = msg.payload.message;
+      const prev = getState();
+      const currentUser = prev.auth.username;
+      if (!currentUser) return;
+
+      const dialogUser = message.from === currentUser ? message.to : message.from;
+      const previousMessages = prev.chat.messageByUser[dialogUser] ?? [];
+
+      setState({
+        chat: {
+          ...prev.chat,
+          messageByUser: {
+            ...prev.chat.messageByUser,
+            [dialogUser]: [...previousMessages, message],
+          },
         },
       });
     }
   });
-
   return ws;
 }
 

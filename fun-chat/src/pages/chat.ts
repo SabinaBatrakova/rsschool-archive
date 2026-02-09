@@ -1,4 +1,4 @@
-import { getState } from '../app/store';
+import { getState, setState } from '../app/store';
 import { sendWS } from '../app/ws';
 
 export function renderChat(container: HTMLElement, username?: string): void {
@@ -22,4 +22,31 @@ export function renderChat(container: HTMLElement, username?: string): void {
     });
   });
   container.append(logoutButton);
+
+  // выбор пользователя
+
+  const inputToChoiceUser = document.createElement('input');
+  inputToChoiceUser.placeholder = 'Search user';
+  inputToChoiceUser.className = 'search-user';
+
+  const buttonOpenUser = document.createElement('button');
+  buttonOpenUser.textContent = 'Open dialog';
+  buttonOpenUser.className = 'open-user';
+
+  container.append(inputToChoiceUser, buttonOpenUser);
+
+  buttonOpenUser.addEventListener('click', () => {
+    const login = inputToChoiceUser.value.trim();
+    if (!login) return;
+
+    const prev = getState();
+    setState({
+      chat: {
+        ...prev.chat,
+        selectedUser: login,
+      },
+    });
+
+    sendWS('MSG_FROM_USER', { user: { login } });
+  });
 }

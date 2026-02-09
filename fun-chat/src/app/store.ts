@@ -5,9 +5,24 @@ export type AuthUser = {
   loginPending?: boolean;
   loginError?: string;
 };
+
+export type MessageChat = {
+  id: string;
+  from: string;
+  to: string;
+  text: string;
+  datetime: number;
+};
+
+export type ChatState = {
+  selectedUser?: string;
+  messageByUser: Record<string, MessageChat[]>;
+};
+
 // состояние приложения
 export type AppState = {
   auth: AuthUser;
+  chat: ChatState;
 };
 
 let state: AppState = {
@@ -18,7 +33,12 @@ let state: AppState = {
     loginError: undefined,
     loginPending: false,
   },
+  chat: {
+    selectedUser: undefined,
+    messageByUser: {},
+  },
 };
+
 //при изменении state
 export type StateCallback = (state: AppState) => void;
 
@@ -36,6 +56,10 @@ export function setState(partial: Partial<AppState>): void {
     auth: {
       ...state.auth,
       ...partial.auth,
+    },
+    chat: {
+      ...state.chat,
+      ...partial.chat,
     },
   };
   for (const callback of callbacks) callback(state);
