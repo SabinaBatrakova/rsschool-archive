@@ -79,15 +79,15 @@ export function renderLogin(container: HTMLElement): void {
 }
 
 function validateUsername(value: string): string | undefined {
-  if (!/^[A-Za-z0-9_]{3,16}$/.test(value)) {
-    return 'Username: 3-16 symbols letters/numbers 0-9/ _';
+  if (!/^[A-Za-z0-9]{3,16}$/.test(value)) {
+    return 'Username should be 3-16 symbols (letters,numbers 0-9)';
   }
   return undefined;
 }
 
 function validatePassword(value: string): string | undefined {
   if (!/^(?=.*[A-Za-z])(?=.*\d).{4,}$/.test(value)) {
-    return 'Password: min 4, one letter, one number';
+    return 'Password must be min 4 characters, one letter and one number';
   }
   return undefined;
 }
